@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        display: flex;
+        width: 100%;
+    }
+
+    .graph {
+        width: 50%;
+        padding: 25px 50px;
+        border: 1px solid #E4E4E4;
+        border-radius: 20px;
+        background-color: #fff;
+        margin: 20px;
+        box-shadow: 0 10px 10px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+        width: fit-content;
+        margin: 20px auto;
+        background-color: #E1E1FB;
+        border-radius: 15px;
+        border: 1px solid #5863D6;
+        padding: 20px 40px;
+        color: #5863D6;
+    }
+
+    h2 {
+        margin: 0 0 10px 0;
+        color: #5863D6;
+    }
+
+    footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: fit-content;
+        margin: 20px auto;
+        background-color: #E1E1FB;
+        border-radius: 10px;
+        border: 1px solid #5863D6;
+        padding: 0 15px;
+        color: #5863D6;
+    }
+
+    a {
+        color: #5863D6;
+        transition: 0.25s;
+    }
+
+    a:hover {
+        opacity: 70%;
+    }
+</style>
+
+<body>
+    <h1>Gráficos de Temperatura e Umidade - PI</h1>
+    <div class="container">
+        <div class="graph">
+            <h2>Temperatura e Umidade por Hora</h2>
+            <canvas id="graph_linha" style="position: relative; height: 50vh; width: 100%;"></canvas>
+        </div>
+        <div class="graph">
+            <h2>Média de Temperatura e Umidade por Mês</h2>
+            <canvas id="graph_barra" style="position: relative; height: 50vh; width: 100%;"></canvas>
+        </div>
+    </div>
+    <footer>
+        <p>Made with &lt;3 by <a href="https://linktr.ee/lucasquinalia">Lucas Quinália</a></p>
+    </footer>
+</body>
+<script>
+    const config_graph_linha = document.getElementById('graph_linha');
+
+    new Chart(config_graph_linha, {
+        type: 'line',
+        data: {
+            labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+            datasets: [{
+                label: 'Temperatura',
+                data: [30, 29, 28, 25, 22, 23],
+                borderWidth: 1,
+                borderColor: '#713F88',
+                backgroundColor: '#F2DFFD'
+            },
+            {
+                label: 'Umidade',
+                data: [80, 82, 80, 85, 80, 83],
+                borderWidth: 1,
+                borderColor: '#D8923A',
+                backgroundColor: '#FEF2DA'
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    const config_graph_barra = document.getElementById('graph_barra');
+
+    new Chart(config_graph_barra, {
+        type: 'bar',
+        data: {
+            labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+            datasets: [{
+                label: 'Temperatura Média',
+                data: [22, 24, 27, 23, 20, 18],
+                borderWidth: 1,
+                borderColor: '#497EA0',
+                backgroundColor: '#DDF0FE'
+            },
+            {
+                label: 'Umidade Média',
+                data: [90, 89, 93, 87, 88, 82],
+                borderWidth: 1,
+                borderColor: '#41A159',
+                backgroundColor: '#DFF9DE'
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</html>
